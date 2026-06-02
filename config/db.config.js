@@ -3,39 +3,35 @@ import sequelize from 'sequelize' // if you use it to connect mysql have to inst
 import Logging from "../log/logging.js";
 
 // Logging.winston.info(`${info.database} , ${info.username} , ${info.password}`)
-class ConfigDb {
+class DbConfig {
     get sequelizeConnectDB() {
         return new sequelize(
             info.database,
             info.username,
             info.password,
             {
-                /* set different port */
-                dialect : 'mysql' ,
+                dialect: 'mysql',
                 host: info.host,
                 port: info.port,
-                pool : {
+                pool: {
                     max: 5,
                     min: 0,
                     acquire: 30000,
                     idle: 10000
                 }
             }
-        ) // ended new sequelize()
+        )
     }
 }
-
-/*
-check to config. it was gonna good or bad
-new ConfigDb().sequelizeConnectDB.authenticate().then(() => {
+/** // check to config. it was gonna good or bad
+new DbConfig().sequelizeConnectDB.authenticate().then(() => {
     Logging.winston.info('connected successfully!!')
 }).catch((error) => {
     Logging.winston.debug('failed connect!!')
     throw error
-})
-*/
+})*/
 
 export const configClassAndSequelize = {
-    sequelize : sequelize ,
-    configDb : ConfigDb
+    sequelize: sequelize,
+    dbConfig: DbConfig
 }

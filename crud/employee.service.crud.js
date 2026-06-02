@@ -1,12 +1,12 @@
 import Employee from "../entities/employee.js";
 import Address from "../entities/address.js";
 import Logging from "../log/logging.js";
-import {configClassAndSequelize} from "../config/config.db.js";
+import {configClassAndSequelize} from "../config/db.config.js";
 
 // don't forget async&await before query by Sequelize
 // we have to get sequelize connect db for Writing Row sql
-const configDb = new configClassAndSequelize.configDb
-const sequelizeConnect = configDb.sequelizeConnectDB
+const dbConfig = new configClassAndSequelize.dbConfig
+const sequelizeConnect = dbConfig.sequelizeConnectDB
 /*
    *****
    Sequelize provides four types of associations (belongsToMany , hasMany , ...)
@@ -18,7 +18,6 @@ const sequelizeConnect = configDb.sequelizeConnectDB
    If you are done to set up association
    So , you have to no need to set up it again (talk about this Actor , Movie)
 */
-
 // N:M associations are not supported with hasMany. Use belongsToMany instead
 // Should know One to many it does not need relation table
 // If you have ?
@@ -43,7 +42,8 @@ Address.belongsToMany(Employee, {
 })
 
 class EmployeeServiceCrud {
-    retrieveAllEmployees = async () => { /* reads direct left join */
+
+    retrieveAllEmployees = async () => { // reads direct left join */
         return await Employee.findAll({
             include: [
                 {
@@ -59,8 +59,7 @@ class EmployeeServiceCrud {
         }) // findAll
     }
 
-
-    retrieveEmployee = async (eid) => { /* reads direct left join */
+    retrieveEmployee = async (eid) => { // reads direct left join */
         return await Employee.findByPk(eid, {
             include: [
                 {
@@ -76,9 +75,7 @@ class EmployeeServiceCrud {
         }) // findByPk
     }
 
-
-    // As you see anything work (Use the same logic from Many to many)
-    addAssociation = async (eid, aid) => {
+    addAssociation = async (eid, aid) => { // As you see anything work (Use the same logic from Many to many)
         return await this.retrieveEmployee(eid).then(async (employee) => {
             return await Address.findByPk(aid).then(async (address) => {
                 // *** it's not show add<Your Entity Name>() function you have to know
@@ -89,13 +86,6 @@ class EmployeeServiceCrud {
             }) // findByPf
         }) // retrieveActor
     }
-    /*
-        Executing (default): SELECT `employees`.`eid`, `employees`.`firstname`, `employees`.`lastname`, `employees`.`position`, `employees`.`active`, `employees`.`salary`, `addresses`.`aid` AS `addresses.aid`, `addresses`.`country` AS `addresses.country`, `addresses`.`city` AS `addresses.city`, `addresses`.`details` AS `addresses.details` FROM `employees` AS `employees` LEFT OUTER JOIN ( `employees_addresses` AS `addresses->employees_addresses` INNER JOIN `addresses` AS `addresses` ON `addresses`.`aid` = `addresses->employees_addresses`.`aid`) ON `employees`.`eid` = `addresses->employees_addresses`.`eid` WHERE `employees`.`eid` = 'E011';
-        Executing (default): SELECT `aid`, `country`, `city`, `details` FROM `addresses` AS `addresses` WHERE `addresses`.`aid` = 'A002';
-        Executing (default): SELECT `aid`, `eid` FROM `employees_addresses` AS `employees_addresses` WHERE `employees_addresses`.`aid` = 'A002' AND `employees_addresses`.`eid` IN ('E011');
-        Executing (default): INSERT INTO `employees_addresses` (`aid`,`eid`) VALUES ('A002','E011');
-    */
-
 
     addEmployee = async (employee) => {
         return await Employee.create({
@@ -110,7 +100,6 @@ class EmployeeServiceCrud {
             return true
         })
     }
-
 
     removeEmployee = async (eid) => {
         return await Employee.findByPk(eid).then(async (employee) => { // first find entity
@@ -130,11 +119,6 @@ class EmployeeServiceCrud {
             })
         })
     }
-    /*
-    Executing (default): SELECT `eid`, `firstname`, `lastname`, `position`, `active`, `salary` FROM `employees` AS `employees` WHERE `employees`.`eid` = 'E000';
-    Executing (default): delete from employees_addresses where eid = 'E000'
-    Executing (default): DELETE FROM `employees` WHERE `eid` = 'E000'
-    */
 
     editEmployee = async (eid, employee) => {
         return await this.retrieveEmployee(eid).then(async () => {
@@ -152,10 +136,6 @@ class EmployeeServiceCrud {
             })
         }) // retrieveActor
     }
-    /*
-    Executing (default): SELECT `employees`.`eid`, `employees`.`firstname`, `employees`.`lastname`, `employees`.`position`, `employees`.`active`, `employees`.`salary`, `addresses`.`aid` AS `addresses.aid`, `addresses`.`country` AS `addresses.country`, `addresses`.`city` AS `addresses.city`, `addresses`.`details` AS `addresses.details` FROM `employees` AS `employees` LEFT OUTER JOIN ( `employees_addresses` AS `addresses->employees_addresses` INNER JOIN `addresses` AS `addresses` ON `addresses`.`aid` = `addresses->employees_addresses`.`aid`) ON `employees`.`eid` = `addresses->employees_addresses`.`eid` WHERE `employees`.`eid` = 'E001';
-    Executing (default): UPDATE `employees` SET `firstname`=?,`lastname`=?,`position`=?,`active`=?,`salary`=? WHERE `eid` = ?
-    */
 }
 
 // Logging.winston.debug(JSON.stringify(await new EmployeeServiceCrud().addAssociation('E011','A002')))

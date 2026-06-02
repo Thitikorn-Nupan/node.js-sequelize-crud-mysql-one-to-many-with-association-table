@@ -1,32 +1,33 @@
-import {configClassAndSequelize} from "../config/config.db.js";
-const { DataTypes} = configClassAndSequelize.sequelize
-const ConfigDB = new configClassAndSequelize.configDb // init/create object ConfigDB class then store to variable
-const Employee = ConfigDB.sequelizeConnectDB.define(
-    'employees' , {
-        eid : {
-            type : DataTypes.STRING ,
-            primaryKey : true
-        } ,
-        firstname : {
-            type : DataTypes.STRING,
+import {configClassAndSequelize} from "../config/db.config.js";
+
+const {DataTypes} = configClassAndSequelize.sequelize
+const dbConfig = new configClassAndSequelize.dbConfig // init/create object ConfigDB class then store to variable
+const Employee = dbConfig.sequelizeConnectDB.define(
+    'employees', {
+        eid: {
+            type: DataTypes.STRING,
+            primaryKey: true
         },
-        lastname : {
-            type : DataTypes.STRING,
+        firstname: {
+            type: DataTypes.STRING,
         },
-        position : {
-            type : DataTypes.STRING,
+        lastname: {
+            type: DataTypes.STRING,
         },
-        active : {
-            type : DataTypes.BOOLEAN,
+        position: {
+            type: DataTypes.STRING,
         },
-        salary : {
-            type : DataTypes.FLOAT,
+        active: {
+            type: DataTypes.BOOLEAN,
+        },
+        salary: {
+            type: DataTypes.FLOAT,
         }
     }
     ,
     {
         // freeze name table not using *s on name
-        freezeTableName: true ,
+        freezeTableName: true,
         // don't add the timestamp attributes (updatedAt, createdAt)
         timestamps: false,
         // If don't want createdAt

@@ -14,8 +14,7 @@ export default employeeRouter
 employeeRouter.use(bodyParser.json())
 employeeRouter.use(bodyParser.urlencoded({extended: true}))
 
-// Anything wrong on response i set up to throw error
-// ************** It's a Bad api. you should use http method to be correct
+// Anything wrong on response i set up to throw error ************** It's a Bad api. you should use http method to be correct
 employeeRouter.get('/reads', async (req, res) => {
     await serviceCrud.retrieveAllEmployees().then((response) => {
         return res
@@ -45,7 +44,7 @@ employeeRouter.get('/read', async (req, res) => {
     })
 })
 
-employeeRouter.get('/create', async (req, res) => {
+employeeRouter.post('/create', async (req, res) => {
     const employee = {
         eid: 'E003',
         firstname: 'Peter',
@@ -67,8 +66,9 @@ employeeRouter.get('/create', async (req, res) => {
     })
 })
 
+// ?eid=1&aid=2
 employeeRouter.get('/create/association', async (req, res) => {
-    await serviceCrud.addAssociation(req.query.eid,req.query.aid).then((response) => {
+    await serviceCrud.addAssociation(req.query.eid, req.query.aid).then((response) => {
         return res
             .status(201)
             .json({
@@ -81,7 +81,7 @@ employeeRouter.get('/create/association', async (req, res) => {
     })
 })
 
-employeeRouter.get('/delete', async (req, res) => {
+employeeRouter.delete('/delete', async (req, res) => {
     await serviceCrud.removeEmployee(req.query.eid).then((response) => {
         return res
             .status(200)
@@ -95,7 +95,7 @@ employeeRouter.get('/delete', async (req, res) => {
     })
 })
 
-employeeRouter.get('/update', async (req, res) => {
+employeeRouter.put('/update', async (req, res) => {
     const employee = {
         eid: req.query.eid,
         firstname: 'Kevin',
@@ -104,7 +104,7 @@ employeeRouter.get('/update', async (req, res) => {
         active: true,
         salary: 39000.00
     }
-    await serviceCrud.editEmployee(employee.eid,employee).then((response) => {
+    await serviceCrud.editEmployee(employee.eid, employee).then((response) => {
         return res
             .status(202)
             .json({
