@@ -4,9 +4,13 @@
   "description": "",
   "type": "module",
   "main": "index.js",
+  "//" : {
+    "jest unit test": "npm install --save-dev jest@29 note, --experimental-vm-modules enables Node’s VM modules feature, which Jest 29 needs to execute ES modules such as files using ./node_modules/jest/bin/jest.js directly runs the Jest executable installed locally in your project,"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node runner.js"
+    "test:all": "node --experimental-vm-modules node_modules/jest/bin/jest.js test",
+    "start": "node runner.js",
+    "start:config": "node config/db.config.js"
   },
   "keywords": [],
   "author": "",
@@ -18,5 +22,8 @@
     "mysql2": "^3.9.5",
     "sequelize": "^6.37.3",
     "winston": "^3.13.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
   }
 }

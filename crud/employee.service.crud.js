@@ -1,7 +1,14 @@
 import Employee from "../entities/employee.js";
 import Address from "../entities/address.js";
-import Logging from "../log/logging.js";
 import {configClassAndSequelize} from "../config/db.config.js";
+import path from "path";
+import {fileURLToPath} from 'url';
+import {createLogger} from "../log/logging-v2.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const filename = path.basename(__filename);
+const log = createLogger(filename);
+
 
 // don't forget async&await before query by Sequelize
 // we have to get sequelize connect db for Writing Row sql
@@ -59,15 +66,14 @@ class EmployeeServiceCrud {
         }) // findAll
     }
 
-    retrieveEmployee = async (eid) => { // reads direct left join */
+    retrieveEmployee = async (eid) => { // reads direct left join
         return await Employee.findByPk(eid, {
             include: [
                 {
                     model: Address,
                     as: "addresses",
                     attributes: {exclude: ['aid']},
-                    // not clear but it works for removing association table (actors_movies)
-                    through: {
+                    through: { // not clear but it works for removing association table (actors_movies)
                         attributes: [],
                     }
                 },
@@ -80,7 +86,7 @@ class EmployeeServiceCrud {
             return await Address.findByPk(aid).then(async (address) => {
                 // *** it's not show add<Your Entity Name>() function you have to know
                 return await address.addEmployee(employee).then((response) => {
-                    Logging.winston.info(JSON.stringify(response))
+                    log.info(JSON.stringify(response))
                     return true
                 }) // addAddress
             }) // findByPf
@@ -96,17 +102,14 @@ class EmployeeServiceCrud {
             active: employee.active,
             salary: employee.salary
         }).then((response) => {
-            Logging.winston.info(JSON.stringify(response))
+            log.info(JSON.stringify(response))
             return true
         })
     }
 
     removeEmployee = async (eid) => {
         return await Employee.findByPk(eid).then(async (employee) => { // first find entity
-            /*
-                i have to remove relation first then remove entity
-                because it(relation table) has a foreign key
-            */
+            // have to remove relation first then remove entity
             return await sequelizeConnect.query('delete from employees_addresses where eid = :eid', { // second remove relation in aid at all
                 replacements: {eid: employee.eid},
                 type: configClassAndSequelize.sequelize.QueryTypes.DELETE
@@ -122,8 +125,7 @@ class EmployeeServiceCrud {
 
     editEmployee = async (eid, employee) => {
         return await this.retrieveEmployee(eid).then(async () => {
-            // way to use update({values},{where})
-            return await Employee.update({
+            return await Employee.update({ // way to use update({values},{where})
                 firstname: employee.firstname,
                 lastname: employee.lastname,
                 position: employee.position,
@@ -131,8 +133,8 @@ class EmployeeServiceCrud {
                 salary: employee.salary
             }, {
                 where: {eid: eid}
-            }).then(() => {
-                return true
+            }).then((res) => {
+                return res
             })
         }) // retrieveActor
     }

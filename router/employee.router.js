@@ -1,7 +1,14 @@
-import Logging from "../log/logging.js";
 import EmployeeServiceCrud from "../crud/employee.service.crud.js";
 import express from "express"
 import bodyParser from "body-parser";
+import path from "path";
+import {fileURLToPath} from 'url';
+import {createLogger} from "../log/logging-v2.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const filename = path.basename(__filename);
+const log = createLogger(filename);
+
 
 
 const serviceCrud = new EmployeeServiceCrud()
@@ -24,7 +31,7 @@ employeeRouter.get('/reads', async (req, res) => {
                 data: response
             })
     }).catch((error) => {
-        Logging.winston.error(error.message)
+        log.error(error.message)
         throw error
     })
 })
@@ -39,7 +46,7 @@ employeeRouter.get('/read', async (req, res) => {
                 data: response
             })
     }).catch((error) => {
-        Logging.winston.error(error.message)
+        log.error(error.message)
         throw error
     })
 })
@@ -61,8 +68,13 @@ employeeRouter.post('/create', async (req, res) => {
                 data: response
             })
     }).catch((error) => {
-        Logging.winston.error(error.message)
-        throw error
+        log.error(error.message)
+        return res
+            .status(500)
+            .json({
+                status: "create",
+                data: "Internal Server Error : "+error.message
+            })
     })
 })
 
@@ -76,8 +88,13 @@ employeeRouter.get('/create/association', async (req, res) => {
                 data: response
             })
     }).catch((error) => {
-        Logging.winston.error(error.message)
-        throw error
+        log.error(error.message)
+        return res
+            .status(500)
+            .json({
+                status: "create association",
+                data: "Internal Server Error : "+error.message
+            })
     })
 })
 
@@ -90,8 +107,13 @@ employeeRouter.delete('/delete', async (req, res) => {
                 data: response
             })
     }).catch((error) => {
-        Logging.winston.error(error.message)
-        throw error
+        log.error(error.message)
+        return res
+            .status(500)
+            .json({
+                status: "delete",
+                data: "Internal Server Error: "+error.message
+            })
     })
 })
 
@@ -112,7 +134,12 @@ employeeRouter.put('/update', async (req, res) => {
                 data: response
             })
     }).catch((error) => {
-        Logging.winston.error(error.message)
-        throw error
+        log.error(error.message)
+        return res
+            .status(500)
+            .json({
+                status: "delete",
+                data: "Internal Server Error: "+error.message
+            })
     })
 })

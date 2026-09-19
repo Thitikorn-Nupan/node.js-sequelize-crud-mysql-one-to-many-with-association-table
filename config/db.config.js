@@ -1,6 +1,12 @@
 import {info} from "./info.db.js";
 import sequelize from 'sequelize' // if you use it to connect mysql have to install mysql2 package manually
-import Logging from "../log/logging.js";
+import {fileURLToPath} from 'url';
+import path from "path";
+import {createLogger} from "../log/logging-v2.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const filename = path.basename(__filename);
+const log = createLogger(filename);
 
 // Logging.winston.info(`${info.database} , ${info.username} , ${info.password}`)
 class DbConfig {
@@ -23,11 +29,12 @@ class DbConfig {
         )
     }
 }
-/** // check to config. it was gonna good or bad
+/**
+// check to config. it was gonna good or bad
 new DbConfig().sequelizeConnectDB.authenticate().then(() => {
-    Logging.winston.info('connected successfully!!')
+    log.info('connected successfully!!')
 }).catch((error) => {
-    Logging.winston.debug('failed connect!!')
+    log.debug('failed connect!!')
     throw error
 })*/
 

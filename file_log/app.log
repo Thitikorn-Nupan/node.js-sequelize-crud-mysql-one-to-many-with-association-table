@@ -1,0 +1,21 @@
+2026-09-19 11:02:42 info: [runner.js] you are on port 3000
+2026-09-19 11:02:42 info: [db.config.js] connected successfully!!
+2026-09-19 11:04:09 info: [runner.js] you are on port 3000
+2026-09-19 11:06:44 info: [employee.service.crud.js] {"eid":"E003","firstname":"Peter","lastname":"Parkers","position":"Android/IOS Developer","active":true,"salary":39000}
+2026-09-19 11:06:49 error: [employee.router.js] Validation error
+2026-09-19 11:08:40 info: [runner.js] you are on port 3000
+2026-09-19 11:09:52 info: [runner.js] you are on port 3000
+2026-09-19 11:10:33 error: [employee.router.js] Cannot read properties of null (reading 'eid')
+2026-09-19 11:11:43 info: [runner.js] you are on port 3000
+2026-09-19 11:11:56 info: [employee.service.crud.js] {"eid":"E003","firstname":"Peter","lastname":"Parkers","position":"Android/IOS Developer","active":true,"salary":39000}
+2026-09-19 11:11:59 error: [employee.router.js] Validation error
+2026-09-19 11:12:24 info: [runner.js] you are on port 3000
+2026-09-19 11:12:26 error: [employee.router.js] Validation error
+2026-09-19 11:12:53 info: [runner.js] you are on port 3000
+2026-09-19 11:12:55 error: [employee.router.js] Validation error
+2026-09-19 11:13:18 info: [runner.js] you are on port 3000
+2026-09-19 11:13:19 error: [employee.router.js] Validation error
+2026-09-19 11:13:25 error: [employee.router.js] Cannot read properties of null (reading 'eid')
+2026-09-19 11:13:40 info: [employee.service.crud.js] {"eid":"E003","firstname":"Peter","lastname":"Parkers","position":"Android/IOS Developer","active":true,"salary":39000}
+2026-09-19 11:13:47 error: [employee.router.js] Cannot read properties of null (reading 'addEmployee')
+2026-09-19 11:15:16 info: [employee.service.crud.js] [{"aid":"A012","eid":"E003"}]
